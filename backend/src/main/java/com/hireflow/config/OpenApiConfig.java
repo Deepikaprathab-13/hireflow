@@ -1,0 +1,17 @@
+package com.hireflow.config;
+
+import io.swagger.v3.oas.annotations.OpenAPIDefinition;
+import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
+import io.swagger.v3.oas.annotations.info.Info;
+import io.swagger.v3.oas.annotations.security.SecurityScheme;
+import org.springframework.context.annotation.Configuration;
+
+/** Swagger UI: http://localhost:8080/swagger-ui/index.html  (click "Authorize" and paste the JWT). */
+@Configuration
+@OpenAPIDefinition(info = @Info(
+        title = "HireFlow API",
+        version = "1.0",
+        description = "Hiring tracker: jobs, applications, resume-to-job keyword matching and a status pipeline."))
+@SecurityScheme(name = "bearerAuth", type = SecuritySchemeType.HTTP, scheme = "bearer", bearerFormat = "JWT")
+public class OpenApiConfig {
+}
